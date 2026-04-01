@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Controle - Desktop</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <div class="profile-container">
+      <div class="profile-icon">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li class="cliente">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i><span>Início</span></a>
+      </li>
+
+      <li class="supervisor">
+        <a href="#" class="nav-item"><i class="fas fa-shopping-cart"></i><span>Requisição</span></a>
+      </li>
+      <li class="supervisor">
+        <a href="#" class="nav-item"><i class="fas fa-history"></i><span>Historico</span></a>
+      </li>
+
+      <li class="admin">
+        <a href="#" class="nav-item"><i class="fas fa-users"></i><span>Usuários</span></a>
+      </li>
+      <li class="admin">
+        <a href="#" class="nav-item"><i class="fas fa-plus-circle"></i><span>Adicionar</span></a>
+      </li>
+      <li class="admin">
+        <a href="#" class="nav-item"><i class="fas fa-box-open"></i><span>Retiradas</span></a>
+      </li>
+      <li class="cliente">
+        <button type="button" onclick="fazerLogout()" class="btn-login">sair</button>
+      </li>
+    </ul>
+    
+  </nav>
+
+  <main class="main-content">
+    <header class="header">
+      <h1>Bem vindo, Pedro Simão !</h1>
+      <p>Aqui está um resumo do seu dia.</p>
+    </header>
+
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-info">
+          <p class="stat-label">Estoque</p>
+          <p class="stat-value">200</p>
+        </div>
+        <div class="stat-icon"><i class="fas fa-database"></i></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <p class="stat-label">Estoque baixo</p>
+          <p class="stat-value">10</p>
+        </div>
+        <div class="stat-icon"><i class="fas fa-database"></i></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <p class="stat-label">Entregues</p>
+          <p class="stat-value">8</p>
+        </div>
+        <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <p class="stat-label">Pendentes</p>
+          <p class="stat-value">25</p>
+        </div>
+        <div class="stat-icon"><i class="fas fa-shopping-basket"></i></div>
+      </div>
+    </section>
+
+    <section class="main-container-box">
+      <div class="pending-title">
+        <i class="fas fa-exclamation-circle"></i>
+        <div>
+          <p class="title-text">Pendentes</p>
+          <p class="sub-title">Itens pendentes de entrega</p>
+        </div>
+      </div>
+
+      <div class="requests-list">
+        <div class="request-card">
+          <div class="request-details-left">
+            <div class="user-name-group">
+              <span class="user-name">Pedro Simão</span>
+              <span class="request-id">1</span>
+            </div>
+            <p class="items-label">5 itens</p>
+            <p class="cpd-label">CPD</p>
+          </div>
+          <div class="request-time-right">
+            <p class="time-header-title">Data - Horário</p>
+            <div class="time-values">
+              <span>31/01/2026</span>
+              <span>09:01</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-card">
+          <div class="request-details-left">
+            <div class="user-name-group">
+              <span class="user-name">Pedro Simão</span>
+              <span class="request-id">2</span>
+            </div>
+            <p class="items-label">5 itens</p>
+            <p class="cpd-label">CPD</p>
+          </div>
+          <div class="request-time-right">
+            <p class="time-header-title">Data - Horário</p>
+            <div class="time-values">
+              <span>31/01/2026</span>
+              <span>09:11</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

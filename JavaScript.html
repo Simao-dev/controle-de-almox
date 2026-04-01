@@ -1,0 +1,66 @@
+<script>
+  function entrar() {
+    var mat = document.getElementById("matricula").value;
+    var sen = document.getElementById("senha").value;
+    var msg = document.getElementById("mensagem");
+
+    if (!mat || !sen) {
+      msg.innerText = "Preencha todos os campos.";
+      return;
+    }
+
+    msg.innerText = "Autenticando...";
+
+    google.script.run
+      .withSuccessHandler(function(nivel) {
+        if (nivel) {
+          msg.innerText = "Login aprovado! Carregando sistema...";
+          
+          google.script.run
+            .withSuccessHandler(function(htmlSistema) {
+              // 1. Substitui a tela inteira pelo sistema
+              document.body.innerHTML = htmlSistema;
+              
+              // 2. Espera um milissegundo pro navegador "desenhar" a tela nova antes de aplicar as permissões
+              setTimeout(function() {
+                configurarPermissoes(nivel);
+              }, 100);
+            })
+            .carregarPaginaSistema();
+        } else {
+          msg.innerText = "Usuário ou senha inválidos.";
+        }
+      })
+      .withFailureHandler(function(erro) {
+        msg.innerText = "Erro: " + erro.message;
+      })
+      .autenticarUsuario(mat, sen);
+  }
+
+  function configurarPermissoes(nivel) {
+  // 1. Esconde tudo primeiro
+  var privativos = document.querySelectorAll('.admin, .supervisor, .cliente');
+  privativos.forEach(el => el.style.display = 'none');
+
+  // 2. Mostra o nível exato da pessoa
+  var permitidos = document.querySelectorAll('.' + nivel);
+  permitidos.forEach(el => el.style.display = ''); // Deixando vazio, ele volta ao layout original (flex ou list-item)
+  
+  // 3. Aplica a hierarquia (Admin vê tudo, Supervisor vê cliente)
+  if(nivel === 'admin') {
+     document.querySelectorAll('.supervisor, .cliente').forEach(el => el.style.display = '');
+  } else if (nivel === 'supervisor') {
+     document.querySelectorAll('.cliente').forEach(el => el.style.display = '');
+  }
+  
+  // 4. Se tiver o display do nome na tela, atualiza (opcional)
+  if(document.getElementById('displayNivel')) {
+    document.getElementById('displayNivel').innerText = nivel.toUpperCase();
+  }
+}
+
+  function fazerLogout() {
+    // Altere para a URL correta do seu Web App
+    window.open('https://script.google.com/macros/s/AKfycbyvoLmbG_Z8pf2XAt3q3wW9ZNucyAQepi6_G0BJSFwiIlgoHNliftcLLZGy2VC3CwEs/exec');
+  }
+</script>

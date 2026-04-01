@@ -1,0 +1,484 @@
+/*<style>*/
+  /* --- ESTILO TELA DE LOGIN --- */
+  /* --- Reset e Estilos Globais --- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fonte padrão limpa */
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Fundo gradiente linear suave da imagem */
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 50%, #b2c9fb 100%);
+    overflow: hidden;
+    /* Evita barras de rolagem desnecessárias */
+  }
+
+  /* --- Container Principal do Card --- */
+  .login-card {
+    background-color: #ffffff;
+    width: 800px;
+    height: 500px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para profundidade */
+    display: flex;
+    overflow: hidden;
+    /* Garante que o painel azul respeite as bordas arredondadas */
+  }
+
+  /* --- Painel Esquerdo (Azul com Texto) --- */
+  .panel-left {
+    background-color: #729cf0;
+    /* Cor azul suave da imagem */
+    flex: 1;
+    /* Ocupa metade do espaço */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    border-radius: 0 100px 100px 0;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .panel-left h1 {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .panel-left p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .btn-register {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 12px 40px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .btn-register:hover {
+    background-color: #ffffff;
+    color: #729cf0;
+  }
+
+  /* --- Painel Direito (Formulário de Login) --- */
+  .panel-right {
+    flex: 1;
+    /* Ocupa a outra metade */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+  }
+
+  .panel-right h2 {
+    font-size: 2.2rem;
+    color: #333333;
+    margin-bottom: 40px;
+    font-weight: bold;
+  }
+
+  .form-group {
+    width: 100%;
+    margin-bottom: 20px;
+    position: relative;
+    /* Necessário para posicionar o ícone dentro */
+  }
+
+  /* Estilo para os inputs */
+  .form-control {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    /* Padding extra à esquerda para o ícone */
+    background-color: #e0e0e0;
+    /* Cor de fundo cinza dos inputs */
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #555555;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-control::placeholder {
+    color: #888888;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #729cf0;
+    /* Borda azul ao focar */
+    background-color: #ffffff;
+  }
+
+  /* Estilo para os ícones dentro dos inputs */
+  .input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888888;
+    font-size: 1.1rem;
+  }
+
+  /* Estilo para o botão de 'Entrar' */
+  .btn-login {
+    width: 100%;
+    padding: 15px;
+    background-color: #729cf0;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+  }
+
+  .btn-login:hover {
+    background-color: #5a85e0;
+  }
+
+  /* --- Responsividade Básica (para telas menores) --- */
+  @media (max-width: 850px) {
+    .login-card {
+      width: 90%;
+      height: auto;
+      flex-direction: column;
+      /* Empilha os painéis verticalmente */
+    }
+
+    .panel-left {
+      padding: 60px 20px;
+    }
+
+    .panel-left h1 {
+      font-size: 2.2rem;
+    }
+
+    .panel-right {
+      padding: 40px 20px;
+    }
+  }
+
+  /* --- ESTILO TELA DE LOGIN --- */
+  /* --- ESTILO DO SISTEMA --- */
+  :root {
+    --sidebar-blue: #7395f3;
+    --main-bg-color: #f7f9fc;
+    --active-link-bg: rgba(255, 255, 255, 0.4);
+    --text-color-primary: #333;
+    --text-color-secondary: #777;
+    --text-color-sidebar: #ecf0f1;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --border-radius-main: 15px;
+    --border-radius-sm: 8px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    /* Impede rolagem na página principal */
+  }
+
+  /* --- Barra Lateral (Sidebar) --- */
+  .sidebar {
+    width: 250px;
+    background-color: var(--sidebar-blue);
+    color: var(--text-color-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    height: 100%;
+  }
+
+  .profile-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .profile-icon {
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--sidebar-blue);
+    font-size: 24px;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Estilo para o link ativo (Início) */
+  .nav-item.active {
+    background-color: var(--active-link-bg);
+    font-weight: bold;
+  }
+
+  .nav-item i {
+    margin-right: 15px;
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  .nav-item.active i,
+  .nav-item.active span {
+    color: white;
+  }
+
+  .nav-item i,
+  .nav-item span {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* --- Área de Conteúdo Principal --- */
+  .main-content {
+    flex: 1;
+    background-color: var(--main-bg-color);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow-y: auto;
+    /* Permite rolagem no conteúdo principal */
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+    color: var(--text-color-primary);
+    margin-bottom: 5px;
+  }
+
+  .header p {
+    font-size: 1rem;
+    color: var(--text-color-secondary);
+  }
+
+  /* --- Seção de Estatísticas (Stats Cards) --- */
+  .stats-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .stat-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-info .stat-label {
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+    margin-bottom: 8px;
+  }
+
+  .stat-info .stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-color-primary);
+  }
+
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+  }
+
+  /* Cores dos ícones baseadas na imagem */
+  .stat-card:nth-child(1) .stat-icon {
+    background-color: #e6eeff;
+    color: #4381ff;
+  }
+
+  /* Estoque */
+  .stat-card:nth-child(2) .stat-icon {
+    background-color: #fff4e6;
+    color: #ff9800;
+  }
+
+  /* Estoque baixo */
+  .stat-card:nth-child(3) .stat-icon {
+    background-color: #e6fff1;
+    color: #00c853;
+  }
+
+  /* Entregues */
+  .stat-card:nth-child(4) .stat-icon {
+    background-color: #f3e6ff;
+    color: #9c27b0;
+  }
+
+  /* Pendentes */
+
+  /* --- Seção Inferior (Pendentes e Lista) --- */
+  .main-container-box {
+    background-color: white;
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--card-shadow);
+    flex: 1;
+    /* Preenche o espaço restante */
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .pending-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+  }
+
+  .pending-title i {
+    font-size: 1.3rem;
+    color: var(--text-color-primary);
+  }
+
+  .pending-title .title-text {
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  .pending-title .sub-title {
+    color: var(--text-color-secondary);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Lista de Pedidos */
+  .requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .request-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+  }
+
+  .request-details-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .user-name-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-name {
+    font-weight: 600;
+    color: var(--text-color-primary);
+  }
+
+  .request-id {
+    background-color: #eee;
+    color: #666;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+  }
+
+  .items-label {
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+  }
+
+  .cpd-label {
+    font-size: 0.9rem;
+    color: var(--text-color-primary);
+    font-weight: 500;
+  }
+
+  .request-time-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .time-header-title {
+    font-weight: 600;
+    color: var(--text-color-primary);
+    margin-bottom: 10px;
+  }
+
+  .time-values {
+    font-size: 0.85rem;
+    color: var(--text-color-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+/*</style>*/
