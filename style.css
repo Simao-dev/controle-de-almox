@@ -221,7 +221,8 @@
 
   .profile-container {
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 30px;
   }
 
@@ -235,6 +236,12 @@
     align-items: center;
     color: var(--sidebar-blue);
     font-size: 24px;
+  }
+  .button-logof i, button{
+    border: none;
+    font-size: 24px;
+    color: white;
+    background-color:var(--sidebar-blue);
   }
 
   .nav-links {
@@ -371,6 +378,7 @@
 
   /* --- Seção Inferior (Pendentes e Lista) --- */
   .main-container-box {
+    max-height: 650px;
     background-color: white;
     border-radius: var(--border-radius-main);
     box-shadow: var(--card-shadow);
@@ -406,7 +414,32 @@
     display: block;
     margin-top: 2px;
   }
+  /* --- Estilos para a área de rolagem dos itens pendentes --- */
+  .container-geral {
+    flex: 1; /* Faz a div ocupar o espaço restante do quadro branco */
+    overflow-y: auto; /* Cria a barra de rolagem vertical automaticamente quando necessário */
+    padding-right: 10px; /* Dá um espacinho para a barra não encostar nos cartões */
+    min-height: 0; /* Essencial para o flexbox entender onde cortar o conteúdo e rolar */
+  }
 
+  /* --- (Opcional) Deixando a barra de rolagem mais bonita e moderna (WebKit) --- */
+  .container-geral::-webkit-scrollbar {
+    width: 8px; /* Largura da barra */
+  }
+
+  .container-geral::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Cor do fundo da barra */
+    border-radius: 4px;
+  }
+
+  .container-geral::-webkit-scrollbar-thumb {
+    background: #c1c1c1; /* Cor da barrinha que se move */
+    border-radius: 4px;
+  }
+
+  .container-geral::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8; /* Cor quando passa o mouse por cima */
+  }
   /* Lista de Pedidos */
   .requests-list {
     display: flex;
